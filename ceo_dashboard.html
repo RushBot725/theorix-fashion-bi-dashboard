@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CEO — Theorix Fashion</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<aside class="left-nav">
+  <div class="brand-compact">
+    <img src="assets/brand_logo.jpeg" alt="brand"><div>
+      <div class="brand-title">Theorix Fashion</div>
+      <div class="muted">CEO Overview</div>
+    </div>
+  </div>
+  <nav class="sidebar-links">
+    <a href="ceo_dashboard.html">Overview</a>
+    <a href="sales_dashboard.html">Sales</a>
+    <a href="inventory_dashboard.html">Inventory</a>
+    <a href="marketing_dashboard.html">Marketing</a>
+    <a href="operations_dashboard.html">Operations</a>
+    <a href="#" onclick="doLogout()" class="logout">Logout</a>
+  </nav>
+</aside>
+
+<header class="topbar">
+  <div class="page-title">CEO Dashboard</div>
+  <div class="user-mini">User: <span id="userName"></span></div>
+</header>
+
+<main class="main">
+  <section class="kpi-row">
+    <div class="kpi"><h4>Revenue (MTD)</h4><div class="val">USD <span id="revVal">21,000</span></div></div>
+    <div class="kpi"><h4>Orders</h4><div class="val">1,420</div></div>
+    <div class="kpi"><h4>Avg Order Value</h4><div class="val">USD 24.1</div></div>
+    <div class="kpi"><h4>IG Followers</h4><div class="val">33,600</div></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel"><h3>Revenue Trend</h3><canvas id="ceoRevenue"></canvas></div>
+    <div class="panel"><h3>Stock Trend</h3><canvas id="ceoStock"></canvas></div>
+    <div class="panel full"><h3>Marketing Mix</h3><canvas id="ceoMkt"></canvas></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel">
+      <h3>Top SKUs</h3>
+      <table><thead><tr><th>SKU</th><th>Sold</th></tr></thead>
+      <tbody id="topSkuBody"></tbody></table>
+    </div>
+    <div class="panel">
+      <h3>Inventory Alerts</h3>
+      <ul id="invAlerts"></ul>
+    </div>
+  </section>
+</main>
+
+<script src="js/auth.js"></script>
+<script src="js/data.js"></script>
+<script src="js/charts.js"></script>
+<script>
+  if(!checkAuth(['ceo'])) window.location.href='index.html';
+  document.getElementById('userName').textContent = sessionStorage.getItem('tf_user') || 'CEO';
+  safePopulate();
+  function safePopulate(){
+    (TF_DATA.ceo.top_skus || []).forEach(s => {
+      document.getElementById('topSkuBody').insertAdjacentHTML('beforeend', `<tr><td>${s.sku}</td><td>${s.sold}</td></tr>`);
+    });
+    (TF_DATA.ceo.stock_trend || []).slice(-2).forEach(v => {
+      document.getElementById('invAlerts').insertAdjacentHTML('beforeend', `<li>Stock snapshot: ${v}</li>`);
+    });
+  }
+</script>
+</body>
+</html>

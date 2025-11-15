@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Operations — Theorix</title><link rel="stylesheet" href="css/style.css"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head>
+<body>
+<aside class="left-nav"><div class="brand-compact"><img src="assets/brand_logo.jpeg"><div><div class="brand-title">Theorix Fashion</div><div class="muted">Operations</div></div></div>
+<nav class="sidebar-links"><a href="ceo_dashboard.html">CEO</a><a href="sales_dashboard.html">Sales</a><a href="inventory_dashboard.html">Inventory</a><a href="marketing_dashboard.html">Marketing</a><a href="operations_dashboard.html">Operations</a><a href="#" onclick="doLogout()" class="logout">Logout</a></nav></aside>
+
+<header class="topbar"><div class="page-title">Operations Dashboard</div><div class="user-mini">User: <span id="userName"></span></div></header>
+
+<main class="main">
+  <section class="kpi-row">
+    <div class="kpi"><h4>Fulfillment %</h4><div class="val">92%</div></div>
+    <div class="kpi"><h4>Avg Lead Time</h4><div class="val">2.4 days</div></div>
+    <div class="kpi"><h4>Delays</h4><div class="val">3</div></div>
+    <div class="kpi"><h4>Backorders</h4><div class="val">12</div></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel"><h3>Fulfillment Trend</h3><canvas id="opsFulfill"></canvas></div>
+    <div class="panel"><h3>Delays</h3><canvas id="opsDelay"></canvas></div>
+    <div class="panel full"><h3>Ops Impact</h3><canvas id="opsImpact"></canvas></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel"><h3>Recent Delays</h3><ul id="delayList"></ul></div>
+    <div class="panel"><h3>Actions</h3><button onclick="alert('Schedule RC')">Schedule Root Cause</button></div>
+  </section>
+</main>
+
+<script src="js/auth.js"></script>
+<script src="js/data.js"></script>
+<script src="js/charts.js"></script>
+<script>
+  if(!checkAuth(['operations','ceo'])) window.location.href='index.html';
+  document.getElementById('userName').textContent = sessionStorage.getItem('tf_user') || 'operations';
+  (TF_DATA.operations.delays||[]).forEach(d => document.getElementById('delayList').insertAdjacentHTML('beforeend', `<li>${d.order} — ${d.days} days</li>`));
+</script>
+</body>
+</html>

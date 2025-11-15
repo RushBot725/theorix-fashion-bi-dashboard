@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales — Theorix Fashion</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<aside class="left-nav">
+  <div class="brand-compact"><img src="assets/brand_logo.jpeg"><div><div class="brand-title">Theorix Fashion</div><div class="muted">Sales</div></div></div>
+  <nav class="sidebar-links">
+    <a href="ceo_dashboard.html">CEO</a>
+    <a href="sales_dashboard.html">Sales</a>
+    <a href="inventory_dashboard.html">Inventory</a>
+    <a href="marketing_dashboard.html">Marketing</a>
+    <a href="operations_dashboard.html">Operations</a>
+    <a href="#" onclick="doLogout()" class="logout">Logout</a>
+  </nav>
+</aside>
+
+<header class="topbar"><div class="page-title">Sales Dashboard</div><div class="user-mini">User: <span id="userName"></span></div></header>
+
+<main class="main">
+  <section class="kpi-row">
+    <div class="kpi"><h4>Sales (MTD)</h4><div class="val">USD 18,200</div></div>
+    <div class="kpi"><h4>Orders</h4><div class="val">820</div></div>
+    <div class="kpi"><h4>Conv %</h4><div class="val">2.6%</div></div>
+    <div class="kpi"><h4>Top Channel</h4><div class="val">Instagram</div></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel"><h3>Sales by Channel</h3><canvas id="salesChannel"></canvas></div>
+    <div class="panel"><h3>SKU Performance</h3><canvas id="salesSku"></canvas></div>
+    <div class="panel full"><h3>Sales vs Stock</h3><canvas id="salesImpact"></canvas></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel"><h3>Top SKUs</h3><tbody id="salesTopBody"></tbody></div>
+    <div class="panel"><h3>Quick Actions</h3><button onclick="alert('Exported')">Export CSV</button></div>
+  </section>
+</main>
+
+<script src="js/auth.js"></script>
+<script src="js/data.js"></script>
+<script src="js/charts.js"></script>
+<script>
+  if(!checkAuth(['sales','ceo'])) window.location.href='index.html';
+  document.getElementById('userName').textContent = sessionStorage.getItem('tf_user') || 'sales';
+  (TF_DATA.sales.sku_perf||[]).forEach(s=>{
+    const tbody = document.createElement('div'); tbody.innerHTML=`<table style="width:100%"><tr><td style="padding:8px">${s.sku}</td><td style="padding:8px">${s.sold}</td></tr></table>`;
+    document.querySelector('.panel').appendChild(tbody);
+  });
+</script>
+</body>
+</html>

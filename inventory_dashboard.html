@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inventory — Theorix</title><link rel="stylesheet" href="css/style.css"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head>
+<body>
+<aside class="left-nav">
+  <div class="brand-compact"><img src="assets/brand_logo.jpeg"><div><div class="brand-title">Theorix Fashion</div><div class="muted">Inventory</div></div></div>
+  <nav class="sidebar-links"><a href="ceo_dashboard.html">CEO</a><a href="sales_dashboard.html">Sales</a><a href="inventory_dashboard.html">Inventory</a><a href="marketing_dashboard.html">Marketing</a><a href="operations_dashboard.html">Operations</a><a href="#" onclick="doLogout()" class="logout">Logout</a></nav>
+</aside>
+
+<header class="topbar"><div class="page-title">Inventory Dashboard</div><div class="user-mini">User: <span id="userName"></span></div></header>
+
+<main class="main">
+  <section class="kpi-row">
+    <div class="kpi"><h4>Total Stock</h4><div class="val">7,200</div></div>
+    <div class="kpi"><h4>Fast Movers</h4><div class="val">12</div></div>
+    <div class="kpi"><h4>Stock Value</h4><div class="val">USD 95,400</div></div>
+    <div class="kpi"><h4>Reorder</h4><div class="val">6</div></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel"><h3>Fast Movers</h3><canvas id="invFast"></canvas></div>
+    <div class="panel"><h3>Stock Trend</h3><canvas id="invTrend"></canvas></div>
+    <div class="panel full"><h3>Stock vs Sales</h3><canvas id="invImpact"></canvas></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="panel"><h3>Low Stock Alerts</h3><ul id="lowStockList"></ul></div>
+    <div class="panel"><h3>Actions</h3><button onclick="alert('Reorder Created')">Create Reorder</button></div>
+  </section>
+</main>
+
+<script src="js/auth.js"></script>
+<script src="js/data.js"></script>
+<script src="js/charts.js"></script>
+<script>
+  if(!checkAuth(['inventory','ceo'])) window.location.href='index.html';
+  document.getElementById('userName').textContent = sessionStorage.getItem('tf_user') || 'inventory';
+  (TF_DATA.inventory.fast_movers||[]).forEach(m=> document.getElementById('lowStockList').insertAdjacentHTML('beforeend', `<li>${m.sku} — sold ${m.sold}</li>`));
+</script>
+</body>
+</html>
